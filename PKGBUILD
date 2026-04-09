@@ -16,6 +16,7 @@ sha256sums=('3e48dcfd888b3a871c0d59c6757ab328eb008e1951843c1dc75225432a4bf7db')
 
 build() {
   cd "$pkgname"
+  export CFLAGS+=" -Wno-unterminated-string-initialization"
   make VARIANT=default
   make VARIANT=light
 }
